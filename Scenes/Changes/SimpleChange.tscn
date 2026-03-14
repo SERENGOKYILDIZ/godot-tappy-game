@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cddqr7bxohlyj"]
+
+[ext_resource type="Texture2D" uid="uid://cwmmgp0i6i57" path="res://Assets/background/sky.png" id="1_pxm2y"]
+[ext_resource type="Script" uid="uid://b680aeckpdxtu" path="res://Scripts/Changes/SimpleChange.gd" id="1_sesw5"]
+[ext_resource type="FontFile" uid="uid://colvac1h1gr1o" path="res://Assets/fonts/LuckiestGuy-Regular.ttf" id="2_sesw5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_icnai"]
+font = ExtResource("2_sesw5")
+font_size = 64
+font_color = Color(0.99215686, 0, 0.2784314, 1)
+outline_size = 10
+outline_color = Color(0.50144184, 0, 0.122161575, 1)
+
+[node name="SimpleChange" type="Control" unique_id=1767597183]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sesw5")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=431696606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_pxm2y")
+expand_mode = 1
+
+[node name="LoadingLabel" type="Label" parent="." unique_id=1718008184]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.5
+offset_top = -98.5
+offset_right = 138.5
+offset_bottom = 98.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Loading..."
+label_settings = SubResource("LabelSettings_icnai")
+horizontal_alignment = 1
+vertical_alignment = 1

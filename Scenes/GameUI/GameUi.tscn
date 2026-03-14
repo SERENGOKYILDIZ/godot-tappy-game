@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://c8s0cf48si7dw"]
+
+[ext_resource type="Script" uid="uid://ciokmwiqypatn" path="res://Scripts/GameUI/GameUi.gd" id="1_81r78"]
+[ext_resource type="FontFile" uid="uid://colvac1h1gr1o" path="res://Assets/fonts/LuckiestGuy-Regular.ttf" id="1_diq3n"]
+[ext_resource type="AudioStream" uid="uid://je5g1nbt2rsa" path="res://Assets/audio/game_over.wav" id="3_556m7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_81r78"]
+font = ExtResource("1_diq3n")
+font_size = 32
+font_color = Color(0.99215686, 0, 0.2784314, 1)
+outline_size = 5
+outline_color = Color(0.50144184, 0, 0.122161575, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_diq3n"]
+font = ExtResource("1_diq3n")
+font_size = 48
+font_color = Color(0.99215686, 0.77254903, 0.2784314, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_556m7"]
+font = ExtResource("1_diq3n")
+font_size = 48
+font_color = Color(0.33532652, 0.93465614, 0.67136866, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="GameUI" type="Control" unique_id=681828619]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_81r78")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1123209622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer" unique_id=603711634]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "000"
+label_settings = SubResource("LabelSettings_81r78")
+
+[node name="GameOverLabel" type="Label" parent="MarginContainer" unique_id=199718677]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_diq3n")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressSpaceLabel" type="Label" parent="MarginContainer" unique_id=711100314]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Press space"
+label_settings = SubResource("LabelSettings_556m7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=1888547839]
+stream = ExtResource("3_556m7")
+
+[node name="Timer" type="Timer" parent="." unique_id=1869485177]
+wait_time = 2.0
+one_shot = true

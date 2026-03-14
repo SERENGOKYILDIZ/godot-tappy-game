@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://da6c1c0f4pqcm"]
+
+[ext_resource type="Script" uid="uid://437ulbw53t5b" path="res://Scripts/Game/Game.gd" id="1_3dryh"]
+[ext_resource type="PackedScene" uid="uid://byt0qkcryoqa7" path="res://Scenes/ScrollingBG/ScrollingBg.tscn" id="2_flgk0"]
+[ext_resource type="PackedScene" uid="uid://ddtr0epomxvh2" path="res://Scenes/Game/Tabby.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://o5fgcf02ooqc" path="res://Scenes/Game/Barrier.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://c8s0cf48si7dw" path="res://Scenes/GameUI/GameUi.tscn" id="5_ciybh"]
+
+[node name="Game" type="Node" unique_id=170200570]
+script = ExtResource("1_3dryh")
+
+[node name="ScrollingBG" parent="." unique_id=2067999091 instance=ExtResource("2_flgk0")]
+scale = Vector2(0.79, 0.79)
+
+[node name="Tabby" parent="." unique_id=157922144 instance=ExtResource("2_qxrlw")]
+position = Vector2(55, 351)
+
+[node name="Barrier" parent="." unique_id=904207580 instance=ExtResource("3_wrm1d")]
+
+[node name="PipesHodler" type="Node" parent="." unique_id=307533128]
+
+[node name="UpperSpawn" type="Marker2D" parent="." unique_id=1205678926]
+position = Vector2(530, 280)
+
+[node name="LowerSpawn" type="Marker2D" parent="." unique_id=845896257]
+position = Vector2(530, 550)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1572803852]
+wait_time = 1.7999999999999998
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1986646960]
+
+[node name="GameUI" parent="CanvasLayer" unique_id=681828619 instance=ExtResource("5_ciybh")]

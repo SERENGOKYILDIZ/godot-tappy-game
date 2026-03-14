@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://ddtr0epomxvh2"]
+
+[ext_resource type="Script" uid="uid://bvopw762g7k6q" path="res://Tabby.gd" id="1_k3owu"]
+[ext_resource type="Texture2D" uid="uid://1pt00g1fv264" path="res://Assets/plane/planes_sheet.png" id="1_sekh2"]
+[ext_resource type="AudioStream" uid="uid://bqhgwsmems1rx" path="res://Assets/audio/engine.mp3" id="3_psnr1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k3owu"]
+atlas = ExtResource("1_sekh2")
+region = Rect2(0, 0, 88, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlphb"]
+atlas = ExtResource("1_sekh2")
+region = Rect2(88, 0, 88, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56kyf"]
+atlas = ExtResource("1_sekh2")
+region = Rect2(176, 0, 88, 73)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_be5nq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k3owu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlphb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56kyf")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sekh2"]
+radius = 27.0
+
+[sub_resource type="Animation" id="Animation_x3hhp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_psnr1"]
+resource_name = "thrust"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.4363323129985824, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_thy2u"]
+_data = {
+&"RESET": SubResource("Animation_x3hhp"),
+&"thrust": SubResource("Animation_psnr1")
+}
+
+[node name="Tabby" type="CharacterBody2D" unique_id=157922144]
+collision_layer = 2
+floor_max_angle = 0.08726646
+script = ExtResource("1_k3owu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1241128065]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_be5nq")
+animation = &"fly"
+autoplay = "fly"
+frame_progress = 0.8167269
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=838057899]
+position = Vector2(5, 0)
+shape = SubResource("CircleShape2D_sekh2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=606310645]
+libraries/ = SubResource("AnimationLibrary_thy2u")
+
+[node name="Engine" type="AudioStreamPlayer" parent="." unique_id=496012690]
+stream = ExtResource("3_psnr1")
+volume_db = -12.0
+autoplay = true
+parameters/looping = true

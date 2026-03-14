@@ -1,0 +1,13 @@
+extends Control
+
+@onready var high_score_label: Label = $MC/HighScoreLabel
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("power"):
+		#get_tree().change_scene_to_packed(GAME) # Oyun sahnesine geçiş yapar.
+		GameManager.load_game_scene()
+		
+func _ready() -> void:
+	get_tree().paused = false
+	high_score_label.text = "%03d" % ScoreManager.high_score
+	

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bd7d3ox84thh1"]
+
+[ext_resource type="PackedScene" uid="uid://si4qc4gddb0q" path="res://Scenes/Game/Laser.tscn" id="1_iloy2"]
+[ext_resource type="Script" uid="uid://cwf0wbvxwpibj" path="res://Scripts/Game/Pipes.gd" id="1_y0sjt"]
+[ext_resource type="PackedScene" uid="uid://dt7o7co0nn6e2" path="res://Scenes/Game/Pipe.tscn" id="2_y0sjt"]
+[ext_resource type="AudioStream" uid="uid://fjuc11hrwf70" path="res://Assets/audio/score.wav" id="4_tsqgw"]
+
+[node name="Pipes" type="Node2D" unique_id=1516032335]
+script = ExtResource("1_y0sjt")
+
+[node name="Laser" parent="." unique_id=299705082 instance=ExtResource("1_iloy2")]
+
+[node name="Upper" parent="." unique_id=1646110186 instance=ExtResource("2_y0sjt")]
+position = Vector2(0, -80)
+rotation = 3.1415927
+
+[node name="Lower" parent="." unique_id=1203795797 instance=ExtResource("2_y0sjt")]
+position = Vector2(0, 80)
+
+[node name="ScreenNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=867538087]
+position = Vector2(175, 0)
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=543510627]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=558834393]
+stream = ExtResource("4_tsqgw")
+
+[connection signal="screen_exited" from="ScreenNotifier" to="." method="queue_free"]
+[connection signal="timeout" from="LifeTimer" to="." method="queue_free"]
